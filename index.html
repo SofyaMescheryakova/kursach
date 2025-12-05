@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Быстрая Погода</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">🌤️</div>
+            <h1>Мгновенная Погода</h1>
+            <p class="subtitle">Реальные данные для городов мира</p>
+        </header>
+
+        <main class="main">
+            <form id="weatherForm" class="weather-form">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        placeholder="Введите любой город мира..."  
+                        required
+                        autocomplete="off"
+                    >
+                    <button type="submit" id="submitBtn" class="submit-btn">
+                        <span class="btn-text">Узнать погоду</span>
+                        <span class="btn-loading hidden">⏳</span>
+                    </button>
+                </div>
+                <div class="forecast-toggle">
+                    <button type="button" class="toggle-btn active" data-type="current">Сейчас</button>
+                    <button type="button" class="toggle-btn" data-type="weekly">7 дней</button>
+                </div>
+                <div class="suggestions">
+                    Попробуйте: 
+                    <span class="suggestion" data-city="Москва">Москва</span>, 
+                    <span class="suggestion" data-city="Лондон">Лондон</span>, 
+                    <span class="suggestion" data-city="Токио">Токио</span>,
+                    <span class="suggestion" data-city="Нью-Йорк">Нью-Йорк</span>
+                </div>
+            </form>
+
+            <div id="loading" class="loading hidden">
+                <div class="loading-spinner"></div>
+                <p>Получаем актуальные данные...</p>
+            </div>
+
+            <div id="weatherResult" class="weather-result hidden">
+            
+            </div>
+
+        
+            <div id="historySection" class="history-section hidden">
+                <h3>📜 История поиска</h3>
+                <div id="historyList" class="history-list"></div>
+            </div>
+
+        
+            <div id="statsSection" class="stats-section hidden">
+                <h3>📊 Статистика</h3>
+                <div id="statsContent" class="stats-content"></div>
+            </div>
+
+            <div id="error" class="error-message hidden"></div>
+        </main>
+
+        <footer class="footer">
+            <p>⚡ Быстро • 🔄 Актуальные данные</p>
+            <p class="api-info">На основе OpenMeteo API • Go 1.25 • Supabase</p>
+            <p style="margin-top: 10px; font-size: 12px;">
+                <a href="#" id="showHistory">История</a> | 
+                <a href="#" id="showStats">Статистика</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

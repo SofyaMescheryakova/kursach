@@ -1,0 +1,26 @@
+{
+  "functions": {
+    "api/*.go": {
+      "runtime": "vercel-go@4.0.0",
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/main.go" },
+    { "source": "/(.*\\.(js|css))", "dest": "/$1" },
+    { "source": "/", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,POST,OPTIONS" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ],
+  "env": {
+    "GO_BUILD_FLAGS": "-ldflags \"-s -w\""
+  }
+}
